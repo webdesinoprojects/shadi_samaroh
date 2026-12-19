@@ -6,7 +6,7 @@ const siteInfo = {
     legalName: 'VivahSetu', // registered business / proprietor name as per KYC
     website: 'jeevandangani.com',
     websiteUrl: 'https://jeevandangani.com',
-    email: 'support@vivahsetu.app',
+    email: 'support@jeevandangani.com',
     phone: '+91 94300 72966',
     address: '374 Tank Park, Janakpuri, Delhi, India',
     jurisdiction: 'Delhi, India',

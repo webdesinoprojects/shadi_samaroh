@@ -15,13 +15,17 @@ const AuthContextProvider = ({ children }) => {
     const [bioDataInfo, setBioDataInfo] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const notConfigured = () => Promise.reject(new Error('Login is not available right now. Please try again later.'));
+
     // Function to login
     const login = (email, password) => {
+        if (!auth) return notConfigured();
         setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     };
 
     const signUp = (email, password) => {
+        if (!auth) return notConfigured();
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
     };
@@ -31,15 +35,21 @@ const AuthContextProvider = ({ children }) => {
     };
 
     const popUpLogin = (provider) => {
+        if (!auth) return notConfigured();
         return signInWithPopup(auth, provider);
     };
     const logOut = () => {
+        if (!auth) return Promise.resolve();
         setLoading(true);
         return signOut(auth);
     }
 
     const axiosPublic = useAxiosPublic();
     useEffect(() => {
+        if (!auth) {
+            setLoading(false);
+            return;
+        }
         const unsubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser);
             if (currentUser) {

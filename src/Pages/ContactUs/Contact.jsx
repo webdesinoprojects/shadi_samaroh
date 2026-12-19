@@ -7,6 +7,8 @@ import AOS from 'aos';
 import 'aos/dist/aos.css'; 
 
 import { Helmet } from "react-helmet-async";
+import { Link } from 'react-router-dom';
+import site from '../../siteInfo';
 
 const Contact = () => {
     useEffect(() => {
@@ -100,31 +102,30 @@ const Contact = () => {
                                 <button><FiArrowDownRight className='bg-primary text-white rounded-r-[5px] text-[43px] p-2' /></button>
                             </div>
                         </div>
-                        <div className='hidden md:flex  lg:flex flex-col md:flex-row lg:flex-row gap-16 mt-12'>
-                            <div className='w-[280px]  mx-auto lg:mx-0 px-6 lg:px-0'>
+                        <div className='flex flex-col md:flex-row lg:flex-row gap-10 md:gap-16 mt-12'>
+                            <div className='w-[280px] mx-auto lg:mx-0 px-6 lg:px-0'>
                                 <h3 className='font-semibold text-center lg:text-left'>Pages</h3>
                                 <div className='mt-2 text-center lg:text-left'>
-                                    <span className='mr-4 hover:text-primary underline cursor-pointer'>Home</span>
-                                    <span className='mr-4 hover:text-primary underline cursor-pointer'>Biodatas</span>
-                                    <span className='mr-4 hover:text-primary underline cursor-pointer'>Contact</span> <br />
-                                    <span className='mr-4 hover:text-primary underline cursor-pointer'>About</span>
+                                    <Link to='/' className='mr-4 hover:text-primary underline'>Home</Link>
+                                    <Link to='/bio-datas' className='mr-4 hover:text-primary underline'>Biodatas</Link>
+                                    <Link to='/about-us' className='mr-4 hover:text-primary underline'>About</Link>
                                 </div>
                                 <h3 className='font-semibold mt-4 lg:text-left text-center'>Legal</h3>
-                                <div className='mt-2 lg:text-left text-center'>
-                                    <span className='mr-4 hover:underline cursor-pointer'>Terms of use</span>
-                                    <span className='mr-4 hover:underline cursor-pointer'>Privacy policy</span>
-                                    <span className='mr-4 hover:underline cursor-pointer'>Cookie policy</span> <br />
+                                <div className='mt-2 lg:text-left text-center space-x-4'>
+                                    <Link to='/terms-and-conditions' className='hover:underline'>Terms &amp; Conditions</Link>
+                                    <Link to='/privacy-policy' className='hover:underline'>Privacy Policy</Link> <br />
+                                    <Link to='/refund-policy' className='hover:underline'>Cancellation &amp; Refund</Link>
+                                    <Link to='/shipping-policy' className='hover:underline'>Shipping &amp; Delivery</Link>
                                 </div>
                             </div>
                             <div>
-                                <h3 className='font-semibold text-center lg:text-left'>Alternative contact of us</h3>
+                                <h3 className='font-semibold text-center lg:text-left'>Reach us</h3>
                                 <div className='mt-2 space-y-2 text-center lg:text-left lg:pb-0 pb-6'>
-                                    <p>info@mkmunna.com</p>
-                                    <p>+2535445(546)6</p>
-                                    <p>Lewa House Pimibi Ltd.</p>
-                                    <p>Po. Box 760</p>
-                                    <p>Isiolo</p>
-                                    <p>60300</p>
+                                    <p>{site.legalName}</p>
+                                    <p>{site.address}</p>
+                                    <p><a href={`mailto:${site.email}`} className='hover:text-primary'>{site.email}</a></p>
+                                    <p><a href={`tel:${site.phone.replace(/\s/g, '')}`} className='hover:text-primary'>{site.phone}</a></p>
+                                    <p>{site.supportHours}</p>
                                 </div>
                             </div>
                         </div>

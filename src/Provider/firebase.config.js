@@ -15,5 +15,8 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+// Login only works when the Firebase keys are set in .env. Without them the
+// site still loads (public pages work) instead of crashing on a blank screen.
+export const isAuthConfigured = Boolean(firebaseConfig.apiKey);
+const app = isAuthConfigured ? initializeApp(firebaseConfig) : null;
+export const auth = app ? getAuth(app) : null;

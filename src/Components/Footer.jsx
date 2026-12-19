@@ -6,6 +6,8 @@ import { TbPhoneCall } from 'react-icons/tb';
 import { MdOutlineMarkEmailRead } from 'react-icons/md';
 import { BsClockHistory } from 'react-icons/bs';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import site from '../siteInfo';
 const Footer = () => {
     const [mobile, setMobile] = useState(window.innerWidth < 768);
 
@@ -45,10 +47,10 @@ const Footer = () => {
                     <div className='w-[340px]'>
                         <h1 className='uppercase  dark:text-heading2 font-normal mb-8'>GET IN TOUCH</h1>
                         <div className='space-y-3 dark:text-Description2'>
-                            <p className='flex items-center gap-3'><SlLocationPin className=' dark:text-primary2 text-primary text-4xl' />374 Tank Park, Janakpuri , Delhi , India</p>
-                            <p className='flex items-center gap-3'><TbPhoneCall className=' dark:text-primary2 text-primary text-2xl' />91+ 9810000000</p>
-                            <p className='flex items-center gap-3'><MdOutlineMarkEmailRead className='text-primary  dark:text-primary2  text-2xl' />support@vivahsetu.app</p>
-                            <p className='flex items-center gap-3'><BsClockHistory className='text-primary dark:text-primary2  text-2xl' />10:00 - 17:00</p>
+                            <p className='flex items-center gap-3'><SlLocationPin className=' dark:text-primary2 text-primary text-4xl' />{site.address}</p>
+                            <p className='flex items-center gap-3'><TbPhoneCall className=' dark:text-primary2 text-primary text-2xl' />{site.phone}</p>
+                            <p className='flex items-center gap-3'><MdOutlineMarkEmailRead className='text-primary  dark:text-primary2  text-2xl' />{site.email}</p>
+                            <p className='flex items-center gap-3'><BsClockHistory className='text-primary dark:text-primary2  text-2xl' />{site.supportHours}</p>
                         </div>
                     </div>
                     
@@ -71,7 +73,15 @@ const Footer = () => {
                 </div>
             </div>
             <hr className='dark:border-[#831843] mt-12 ' />
-            <p className='font-light mt-4  dark:text-Description2 text-center py-4'>Copyright © 2024. <a href='#' className='underline cursor-pointer'>VivahSetu.com</a> All rights reserved.</p>
+            <div className='flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6 px-6 text-sm font-light dark:text-Description2'>
+                <Link to='/about-us' className='hover:text-primary hover:underline'>About Us</Link>
+                <Link to='/contact' className='hover:text-primary hover:underline'>Contact Us</Link>
+                <Link to='/privacy-policy' className='hover:text-primary hover:underline'>Privacy Policy</Link>
+                <Link to='/terms-and-conditions' className='hover:text-primary hover:underline'>Terms &amp; Conditions</Link>
+                <Link to='/refund-policy' className='hover:text-primary hover:underline'>Cancellation &amp; Refund</Link>
+                <Link to='/shipping-policy' className='hover:text-primary hover:underline'>Shipping &amp; Delivery</Link>
+            </div>
+            <p className='font-light mt-4  dark:text-Description2 text-center py-4'>Copyright © {new Date().getFullYear()} {site.legalName}. <a href={site.websiteUrl} className='underline cursor-pointer'>{site.website}</a> All rights reserved.</p>
         </div>
     );
 };

@@ -38,6 +38,7 @@ import Contact from './Pages/ContactUs/Contact.jsx';
 import AboutUs from './Pages/AboutUs/AboutUs.jsx';
 import MyContactRequest from './Dashboard/User/MyContactRequest.jsx';
 import ApproveContactRequest from './Dashboard/Admin/ApproveContactRequest.jsx';
+import { PrivacyPolicy, TermsAndConditions, RefundPolicy, ShippingPolicy } from './Pages/Legal/LegalPage.jsx';
 // Create a query client
 const queryClient = new QueryClient();
 
@@ -70,7 +71,23 @@ const router = createBrowserRouter([
       
       {
         path: '/contact',
-        element: < PrivateRoute ><Contact /></PrivateRoute>,
+        element: <Contact />,
+      },
+      {
+        path: '/privacy-policy',
+        element: <PrivacyPolicy />
+      },
+      {
+        path: '/terms-and-conditions',
+        element: <TermsAndConditions />
+      },
+      {
+        path: '/refund-policy',
+        element: <RefundPolicy />
+      },
+      {
+        path: '/shipping-policy',
+        element: <ShippingPolicy />
       },
       {
         path: '/about-us',

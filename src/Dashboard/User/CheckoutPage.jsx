@@ -7,7 +7,8 @@ import toast from 'react-hot-toast';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import useAxiosPublic from '../../Hooks/useAxiosPublic';
 
-const stripePromise = loadStripe(import.meta.env.VITE_PAYMENT_GATEWAY_PK);
+const stripeKey = import.meta.env.VITE_PAYMENT_GATEWAY_PK;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 const CheckoutForm = () => {
     const { biodataId } = useParams();

@@ -7,7 +7,7 @@ const siteInfo = {
     website: 'jeevandangani.com',
     websiteUrl: 'https://jeevandangani.com',
     email: 'support@vivahsetu.app',
-    phone: '+91 9810000000',
+    phone: '+91 94300 72966',
     address: '374 Tank Park, Janakpuri, Delhi, India',
     jurisdiction: 'Delhi, India',
     supportHours: 'Monday to Saturday, 10:00 AM to 5:00 PM IST',

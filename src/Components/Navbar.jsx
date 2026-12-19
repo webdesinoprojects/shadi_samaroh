@@ -6,6 +6,7 @@ import { AuthContext } from '../Provider/AuthContextProvider';
 import { signOut } from 'firebase/auth';
 import { auth } from "../Provider/firebase.config";
 import toast from 'react-hot-toast';
+import site from '../siteInfo';
 import logo from '../../public/heart-crack-solid.png'
 import { set } from 'firebase/database';
 import { BsWatch } from 'react-icons/bs';
@@ -105,11 +106,11 @@ const Navbar = () => {
                                 </div>
                                 <div className='flex items-center gap-2 '>
                                     <span className='bg-white p-2 rounded-full'><MdOutlineAlternateEmail /> </span>
-                                    <p className='text-white font-light'>vivahsetu@support.com</p>
+                                    <a href={`mailto:${site.email}`} className='text-white font-light'>{site.email}</a>
                                 </div>
                                 <div className='flex items-center gap-2 '>
                                     <span className='bg-white p-2 rounded-full'><IoCallOutline /> </span>
-                                    <p className='text-white font-light'>+8801893345368</p>
+                                    <a href={`tel:${site.phone.replace(/\s/g, '')}`} className='text-white font-light'>{site.phone}</a>
                                 </div>
                             </div>
 

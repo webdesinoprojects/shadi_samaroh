@@ -1,7 +1,7 @@
 // Sample profiles shown only while no backend is connected (VITE_API_URL is empty).
 // They are clearly labelled "Sample" on the site. Once the backend is live,
 // real profiles from the database are shown instead and this file is unused.
-// Sample profiles use an initials avatar instead of a photo.
+// Photos live in public/images/profiles/<n>.jpg (initials avatar if missing).
 
 export const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
 
@@ -17,7 +17,7 @@ const p = (n, type, name, age, occupation, city, about, premium = false) => ({
     bioData_id: n,
     bioData_type: type,
     name,
-    profile_image: avatarSrc(name),
+    profile_image: `/images/profiles/${n}.jpg`,
     age,
     occupation,
     permanent_division: city,
@@ -38,11 +38,8 @@ export const sampleBiodatas = [
     p(8, 'Male', 'Rohan Gupta', 28, 'Bank Manager', 'Lucknow', 'Rohan is soft-spoken and responsible, enjoys badminton and street food, and is looking for an understanding life partner.'),
     p(9, 'Female', 'Meera Joshi', 26, 'Fashion Designer', 'Pune', 'Meera designs ethnic wear, loves festivals and colours, and wants a partner who respects family and personal growth.'),
     p(10, 'Male', 'Aditya Kulkarni', 30, 'Civil Engineer', 'Nagpur', 'Aditya is a practical engineer who enjoys trekking, photography and celebrating Ganesh Chaturthi with his large family.'),
-    p(11, 'Female', 'Pooja Mehta', 27, 'Pharmacist', 'Surat', 'Pooja is caring and organised, loves music and travelling, and is close to her parents and grandparents.'),
     p(12, 'Male', 'Karan Malhotra', 29, 'Marketing Manager', 'Chandigarh', 'Karan is outgoing and family-loving, enjoys bhangra, football and weekend trips to the hills.'),
-    p(13, 'Female', 'Divya Rao', 25, 'Data Analyst', 'Bengaluru', 'Divya is curious and kind, loves books and filter coffee, and is looking for a respectful and supportive partner.'),
     p(14, 'Male', 'Siddharth Das', 31, 'Professor', 'Kolkata', 'Siddharth teaches literature, loves Rabindra Sangeet and adda with friends, and values simplicity and honesty.'),
-    p(15, 'Female', 'Ritika Agarwal', 26, 'Lawyer', 'Indore', 'Ritika is a confident lawyer who enjoys cooking, yoga and family get-togethers, and believes in equal partnership.'),
 ];
 
 export const sampleCities = [...new Set(sampleBiodatas.map(b => b.permanent_division))].sort();

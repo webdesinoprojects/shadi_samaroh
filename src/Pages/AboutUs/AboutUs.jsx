@@ -20,7 +20,17 @@ const AboutUs = () => {
                         <p data-aos="fade-up" data-aos-delay="100" className="max-w-xl mx-auto mt-4 text-base leading-relaxed text-gray-500">Connecting hearts, creating happiness.</p>
                     </div>
                     <div data-aos="fade-up" data-aos-delay="200" className="mt-10 text-center">
-                        <img className="object-cover mx-auto rounded-lg" src="https://rn53themes.net/themes/matrimo/images/banner.jpg" alt="About VivahSetu" />
+                        <div className="grid grid-cols-3 md:grid-cols-5 overflow-hidden rounded-lg h-[320px] md:h-[600px]">
+                            {[1, 2, 3, 4, 5].map((n) => (
+                                <img
+                                    key={n}
+                                    src={`/images/wedding/${n}.jpg`}
+                                    alt="Indian wedding"
+                                    loading="lazy"
+                                    className={`w-full h-full object-cover ${n > 3 ? 'hidden md:block' : ''}`}
+                                />
+                            ))}
+                        </div>
                     </div>
                     <div data-aos="fade-up" data-aos-delay="300" className="max-w-3xl mx-auto mt-12 text-center">
                         <p className="mt-4 text-lg leading-relaxed text-gray-400">At VivahSetu, we believe in the power of love and the importance of meaningful connections. Our mission is to bring people together and help them find their perfect match. We provide a trusted platform where individuals can discover, connect, and build lasting relationships.</p>

@@ -9,6 +9,7 @@ import { AuthContext } from '../../Provider/AuthContextProvider';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import toast from 'react-hot-toast';
 import useAxiosPublic from '../../Hooks/useAxiosPublic';
+import { isApiConfigured, getSampleBiodatas, sampleCities, avatarFallback } from '../../data/sampleBiodatas';
 
 
 const Biodatas = () => {
@@ -23,6 +24,10 @@ const Biodatas = () => {
     const axiosPublic = useAxiosPublic()
     const fetchBiodatas = async ({ pageParam = 0, filters }) => {
         const { ageRange, bioDataType, division } = filters;
+        if (!isApiConfigured) {
+            const sample = getSampleBiodatas({ limit: 9, offset: pageParam, ageMin: ageRange[0], ageMax: ageRange[1], bioDataType, division });
+            return { ...sample, prevOffset: pageParam };
+        }
         const { data } = await axiosPublic.get(`/biodatas`, {
             params: {
                 limit: 9,
@@ -94,13 +99,7 @@ const Biodatas = () => {
 
     const divisionOptions = [
         { value: '', label: 'All' },
-        { value: 'Dhaka', label: 'Dhaka' },
-        { value: 'Chattagram', label: 'Chattagram' },
-        { value: 'Rangpur', label: 'Rangpur' },
-        { value: 'Barisal', label: 'Barisal' },
-        { value: 'Khulna', label: 'Khulna' },
-        { value: 'Maymansign', label: 'Maymansign' },
-        { value: 'Sylhet', label: 'Sylhet' },
+        ...sampleCities.map(city => ({ value: city, label: city })),
     ];
 
     useEffect(() => {
@@ -146,7 +145,7 @@ const Biodatas = () => {
                 </div>
 
                 <div className="mb-4">
-                    <label className="block font-semibold dark:text-heading2 mb-2">Division</label>
+                    <label className="block font-semibold dark:text-heading2 mb-2">City</label>
                     <CustomSelect
                         options={divisionOptions}
                         value={division}
@@ -166,7 +165,7 @@ const Biodatas = () => {
         </div>
     );
 
-    const biodatas = data.pages?.reduce((acc, page) => [...acc, ...page.biodatas], []);
+    const biodatas = data?.pages?.reduce((acc, page) => [...acc, ...(page.biodatas || [])], []) || [];
     return (
         <div className="flex flex-col lg:flex-row lg:mt-24 mt-12 px-6 lg:px-16">
             <div className="lg:w-1/4 md:p-4">
@@ -202,7 +201,7 @@ const Biodatas = () => {
                 </div>
 
                 <div className="mb-4">
-                    <label className="block font-semibold dark:text-heading2 mb-2">Division</label>
+                    <label className="block font-semibold dark:text-heading2 mb-2">City</label>
                     <CustomSelect
                         options={divisionOptions}
                         value={division}
@@ -213,6 +212,12 @@ const Biodatas = () => {
 
             <div className="lg:w-3/4 p-4">
                 <h2 className="text-xl lg:text-2xl dark:text-heading2 text-heading font-bold mb-4">All Biodatas</h2>
+                {!isApiConfigured && (
+                    <p className="mb-6 text-sm rounded-md px-4 py-2 bg-secondary text-heading dark:bg-[#351026] dark:text-Description2">These are sample profiles to show how biodatas appear. Real member profiles will be listed here soon.</p>
+                )}
+                {isError && isApiConfigured && (
+                    <p className="mb-6 text-sm text-heading dark:text-Description2">Could not load biodatas right now. Please try again later.</p>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">
                     {biodatas.map((biodata, index) => {
                         const isLastElement = biodatas.length === index + 1;
@@ -222,7 +227,10 @@ const Biodatas = () => {
                                 ref={isLastElement ? lastBiodataRef : null}
                                 className="p-4 dark:border-primary border rounded-lg"
                             >
-                                <img src={biodata.profile_image} alt="Profile" className="w-full h-32 object-cover rounded-lg mb-4 hover:scale-90 duration-500" />
+                                <div className="relative">
+                                    <img src={biodata.profile_image} onError={(e) => avatarFallback(e, biodata.name)} alt={biodata.name || 'Profile'} loading="lazy" className="w-full h-56 object-cover object-top rounded-lg mb-4 hover:scale-95 duration-500" />
+                                    {biodata.isSample && <span className="absolute top-2 left-2 text-[11px] px-2 py-[2px] rounded-full bg-white/90 text-primary">Sample</span>}
+                                </div>
                                 <div className='flex justify-between'>
                                     <h3 className="text-lg font-semibold text-primary dark:text-primary2">{biodata.bioData_type}</h3>
                                     <p className='dark:text-heading2'>Age: <span className='bg-secondary px-1 rounded-md text-black'>{biodata.age}</span></p>
@@ -230,7 +238,7 @@ const Biodatas = () => {
                                 <div className='space-y-1 dark:text-Description2'>
                                     <p className='dark:text-Description2 text-sm'>Biodata Id: <span className='font-semibold text-primary dark:text-primary2'>{biodata.bioData_id}</span></p>
                                     <p className='text-sm'>Job: <span className=''>{biodata.occupation}</span></p>
-                                    <p className='text-sm'>Division: {biodata.permanent_division}</p>
+                                    <p className='text-sm'>City: {biodata.permanent_division}</p>
                                 </div>
                                 <div className='flex gap-4'>
                                     <Link to={`/details/${biodata._id}`} className='h-[25px] mt-2 w-[110px] rounded-md text-sm dynamic-button-premium text-white bg-primary px-6 hover:text-primary hover:dark:text-primary2 py-3'>

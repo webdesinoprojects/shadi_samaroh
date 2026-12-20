@@ -8,6 +8,7 @@ import { useTheme } from '../Provider/ThemeProvider';
 import PremiumProfileCardSkeleton from '../Loader/PremiumProfileCardSkeleton';
 import { Link } from 'react-router-dom';
 import useAxiosPublic from '../Hooks/useAxiosPublic';
+import { isApiConfigured, sampleBiodatas, avatarFallback } from '../data/sampleBiodatas';
 
 const PremiumProfileCards = () => {
     const [resultData, setResultData] = useState([]);
@@ -24,6 +25,7 @@ const PremiumProfileCards = () => {
     });
 
     const loadData = async () => {
+        if (!isApiConfigured) return sampleBiodatas.filter(b => b.premium);
         const { data } = await axiosPublic.get(`/biodatas/premium`);
         return data.biodatas;
     };
@@ -136,7 +138,7 @@ const PremiumProfileCards = () => {
                             <div key={index} className='flex rounded-md p-6 shadow-xl bg-white dark:bg-[#351026] flex-col gap-4'>
                                 <div className='flex relative gap-4'>
                                     <div className='absolute -top-10 left-0'>
-                                        <img className='h-[100px] rounded-xl w-[100px] object-cover' src={profile.profile_image} alt="" />
+                                        <img className='h-[100px] rounded-xl w-[100px] object-cover object-top' src={profile.profile_image} onError={(e) => avatarFallback(e, profile.name)} alt={profile.name || ''} loading='lazy' />
                                         <span className='absolute bottom-2 right-2 text-black rounded-full p-[2px] bg-yellow-500'><MdOutlineWorkspacePremium /></span>
                                     </div>
                                     <div className='flex text-black dark:text-heading2 text-sm ml-[140px] flex-col gap-2'>
@@ -151,7 +153,7 @@ const PremiumProfileCards = () => {
                                     <span className='dark:text-heading2'>Job : <span className='bg-[#FCE7F3] font-light px-2 dark:text-black rounded-md'>{profile.occupation}</span></span>
                                 </div>
                                 <div className='flex dark:text-heading2 justify-between'>
-                                    <p className='text-sm flex items-center gap-1'><SlLocationPin className='text-primary dark:text-heading2' /> Division : <span className='font-light'>{profile.permanent_division}</span></p>
+                                    <p className='text-sm flex items-center gap-1'><SlLocationPin className='text-primary dark:text-heading2' /> City : <span className='font-light'>{profile.permanent_division}</span></p>
                                     <Link to={`/details/${profile._id}`} className='h-[25px] w-[110px] rounded-md text-sm dynamic-button2 text-primary dark:text-[#F472B6] hover:dark:text-white duration-500 px-6 hover:text-white py-3'><span className='absolute z-10 top-[3px] left-[18px] text-[12px]'>View Details</span></Link>
                                 </div>
                             </div>
